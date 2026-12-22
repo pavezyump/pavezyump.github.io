@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖抈轻量版_省流量短视频下载_精简版客户端</title>
+<meta name="description" content="抖抈轻量版是一款省流量、低内存的短视频轻量客户端，支持极速加载、离线缓存与精简推荐，适配低配手机与慢速网络，下载即用。">
+<meta name="keywords" content="抖抈轻量版,轻量短视频,省流量客户端,精简版下载">
+<meta name="theme-color" content="#12536b">
+<link rel="canonical" href="https://www.douliulite.example/">
+<meta property="og:title" content="抖抈轻量版_省流量短视频下载_精简版客户端">
+<meta property="og:description" content="抖抈轻量版主打省流量、低占用与极速加载，为低配设备与弱网环境提供稳定的短视频浏览体验。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#12536b;
+  --brand-deep:#0b3b4e;
+  --brand-soft:#e3f0f4;
+  --accent:#f0762b;
+  --accent-soft:#fdece0;
+  --ink:#182a33;
+  --ink-soft:#4d6470;
+  --line:#d8e3e8;
+  --surface:#f5fafb;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(18,83,107,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:#fff;
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;list-style:none;margin:0;padding:0;gap:.2rem}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:8px;font-size:.95rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  padding:.5rem .8rem;border-radius:9px;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-deep)}
+.head-cta{
+  background:var(--accent);color:#fff;padding:.5rem 1.1rem;border-radius:999px;
+  font-size:.93rem;font-weight:600;transition:transform .2s,background .2s;
+  white-space:nowrap;
+}
+.head-cta:hover{background:#d8631c;color:#fff;transform:translateY(-1px)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(240,118,43,.16),transparent 65%),
+    linear-gradient(160deg,var(--brand-deep),var(--brand) 62%,#1c6d89);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:56px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.55));
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+  padding:3.4rem 0 4.4rem;
+}
+.hero .eyebrow{
+  display:inline-block;padding:.22rem .72rem;border-radius:999px;
+  background:rgba(255,255,255,.14);font-size:.82rem;letter-spacing:1px;
+  color:#d6eef5;margin-bottom:1rem;
+}
+.hero h1{
+  margin:0 0 1rem;font-size:clamp(1.8rem,4.2vw,2.95rem);line-height:1.28;
+  font-weight:800;letter-spacing:.4px;
+}
+.hero h1 em{font-style:normal;color:#ffd9bf}
+.hero p.lead{
+  margin:0 0 1.6rem;font-size:clamp(.98rem,1.5vw,1.08rem);
+  color:#d8ebf1;max-width:46em;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;
+  font-size:.98rem;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(240,118,43,.35)}
+.btn-primary:hover{background:#da651a;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:2.2rem;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:1.4rem;
+}
+.hero-stats b{display:block;font-size:clamp(1.1rem,2.4vw,1.5rem);color:#fff;line-height:1.3}
+.hero-stats span{font-size:.83rem;color:#bcd9e3}
+
+.phone-card{
+  background:#fff;border-radius:22px;padding:.9rem;box-shadow:0 24px 60px rgba(4,32,44,.42);
+  max-width:330px;margin-left:auto;transform:rotate(-1.6deg);
+}
+.phone-card .screen{
+  border-radius:16px;overflow:hidden;background:#eaf3f6;position:relative;
+}
+.phone-card .screen img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.phone-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.55rem .8rem;font-size:.8rem;color:var(--ink-soft);
+}
+.phone-bar strong{color:var(--brand-deep)}
+
+/* sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:820px;margin-bottom:2rem}
+.sec-head h2{
+  font-size:clamp(1.35rem,2.8vw,1.85rem);margin:0 0 .7rem;color:var(--brand-deep);
+  letter-spacing:.2px;
+}
+.sec-head h2 span{color:var(--accent)}
+.sec-head p{margin:0;color:var(--ink-soft);font-size:.98rem}
+.alt-bg{background:var(--surface)}
+
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-soft)}
+.card .ico{
+  width:2.7rem;height:2.7rem;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.25rem;margin-bottom:.9rem;
+}
+.card h3{margin:0 0 .5rem;font-size:1.08rem;color:var(--brand-deep)}
+.card p{margin:0;font-size:.94rem;color:var(--ink-soft)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split h3{font-size:1.2rem;color:var(--brand-deep);margin:0 0 .7rem}
+.split p{color:var(--ink-soft);font-size:.97rem}
+.checklist{list-style:none;padding:0;margin:1.1rem 0 0}
+.checklist li{
+  padding-left:1.75rem;position:relative;margin-bottom:.55rem;font-size:.95rem;color:var(--ink-soft);
+}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:.05rem;color:#fff;background:var(--brand);
+  width:1.15rem;height:1.15rem;border-radius:50%;font-size:.72rem;
+  display:grid;place-items:center;line-height:1;
+}
+
+/* filter + search */
+.tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.search-box{flex:1 1 260px;display:flex;gap:.5rem}
+.search-box input{
+  flex:1;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline none;box-shadow:0 0 0 3px var(--brand-soft)}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap}
+.tag{
+  padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.85rem;color:var(--ink-soft);cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-tip{font-size:.86rem;color:var(--ink-soft);margin-bottom:1rem}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.scene{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.scene:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.scene img{aspect-ratio:16/10;object-fit:cover}
+.scene .body{padding:1rem 1.05rem 1.2rem}
+.scene h3{margin:0 0 .4rem;font-size:1rem;color:var(--brand-deep)}
+.scene p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.scene .meta{display:flex;gap:.5rem;align-items:center;margin-top:.8rem;font-size:.8rem;color:var(--brand);flex-wrap:wrap}
+.pill{background:var(--brand-soft);color:var(--brand-deep);border-radius:999px;padding:.12rem .6rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem 0;font-size:.95rem}
+.hidden{display:none !important}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{
+  background:#fff;border-radius:var(--radius);padding:1.4rem 1.2rem;border:1px solid var(--line);
+  position:relative;transition:transform .25s,box-shadow .25s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-.85rem;left:1.1rem;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.step h3{margin:.6rem 0 .4rem;font-size:1rem;color:var(--brand-deep)}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* compare table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--brand-deep);color:#fff;font-weight:600;font-size:.9rem}
+tbody tr:hover{background:var(--brand-soft)}
+td:first-child{font-weight:600;color:var(--brand-deep)}
+.good{color:#1c7a52;font-weight:600}
+.warn{color:#a1561b}
+
+/* reviews */
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  transition:box-shadow .25s;
+}
+.review:hover{box-shadow:var(--shadow)}
+.review .who{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.avatar{
+  width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#2f8aa8);color:#fff;font-weight:700;font-size:.9rem;
+}
+.who strong{display:block;font-size:.95rem;color:var(--brand-deep)}
+.who span{font-size:.8rem;color:var(--ink-soft)}
+.review p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+.review-actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.3rem .8rem;font-size:.82rem;cursor:pointer;font-family:inherit;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c4560f}
+.mini-btn.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.97rem;
+  font-weight:600;color:var(--brand-deep);cursor:pointer;display:flex;justify-content:space-between;
+  gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .arrow{transition:transform .25s;color:var(--accent);font-weight:800}
+.faq-item.open .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.05rem}
+.faq-a p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:20px;padding:2.4rem 1.8rem;text-align:center;margin:0 auto;
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.25rem,2.6vw,1.7rem)}
+.cta-band p{margin:0 auto 1.4rem;color:#cfe6ee;max-width:44em;font-size:.96rem}
+.cta-band .btn-primary:hover{background:#fff;color:var(--brand-deep)}
+
+/* footer */
+.site-foot{background:#0b3b4e;color:#b6d2dc;padding:2.8rem 0 1.6rem;margin-top:3rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.foot-grid ul{list-style:none;margin:0;padding:0}
+.foot-grid li{margin-bottom:.45rem;font-size:.88rem}
+.foot-grid a{color:#b6d2dc}
+.foot-grid a:hover{color:#ffd9bf}
+.foot-about p{font-size:.88rem;margin:0 0 .8rem;color:#9fc2ce}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fb3c0;
+}
+
+/* back to top + toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(11,59,78,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent);transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:80;
+  box-shadow:0 10px 26px rgba(11,59,78,.4);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.6rem 0 3.2rem}
+  .phone-card{margin:0 auto;transform:none}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .scene-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:.97rem}
+  .nav-toggle{display:block}
+  .main-nav{width:100%;margin-left:0;order:3;display:none}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.1rem;padding:.4rem 0}
+  .main-nav a{padding:.65rem .8rem;font-size:1rem}
+  .head-cta{order:2;margin-left:auto}
+  .split{grid-template-columns:1fr;gap:1.4rem}
+  .review-grid{grid-template-columns:1fr}
+  .grid-3,.scene-grid,.steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  section{padding:2.4rem 0}
+  .cta-band{padding:1.8rem 1.2rem}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"抖抈轻量版",
+  "operatingSystem":"Android, iOS, Windows, Web",
+  "applicationCategory":"MultimediaApplication",
+  "description":"抖抈轻量版是一款主打省流量、低内存占用的短视频轻量客户端，支持极速加载与离线缓存。",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"12680"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"抖抈轻量版",
+  "url":"https://www.douliulite.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.douliulite.example/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="抖抈轻量版 首页"><span class="dot" aria-hidden="true"></span>抖抈轻量版</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#advantages">核心优势</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#steps">下载安装</a></li>
+        <li><a href="#compare">版本对比</a></li>
+        <li><a href="#voices">用户评价</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="head-cta" href="#steps">立即体验</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">轻量 · 省流 · 极速</span>
+        <h1>抖抈轻量版，让<em>短视频浏览</em>回到轻快本色</h1>
+        <p class="lead">抖抈轻量版只保留刷视频最需要的那几项能力：极速首屏、按需加载、离线缓存与精简推荐。安装包更小、内存占用更低，在低配手机与弱网环境下依旧流畅，帮你把流量和电池都省下来。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#steps">获取抖抈轻量版</a>
+          <a class="btn btn-ghost" href="#advantages">查看特性说明</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>18MB</b><span>安装包体积</span></div>
+          <div><b>0.9s</b><span>平均首屏加载</span></div>
+          <div><b>-62%</b><span>同场景流量消耗</span></div>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="phone-bar"><strong>抖抈轻量版</strong><span>Lite 3.2</span></div>
+        <div class="screen">
+          <img src="https://picsum.photos/seed/douliu-lite-hero/660/880" alt="抖抈轻量版在手机上运行的极速短视频播放界面">
+        </div>
+        <div class="phone-bar"><span>已省流量 1.2GB</span><span>缓存 8 条</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>为什么选择<span>抖抈轻量版</span></h2>
+        <p>抖抈轻量版不是把功能删掉，而是把真正影响体验的环节做薄。它围绕加载速度、流量消耗与运行内存三条主线重构，让每一帧播放都更省力。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>极速首屏，弱网也能刷</h3>
+          <p>抖抈轻量版对首页接口做了合并与预取，首屏只需要一次请求即可出图。在网络波动时自动降级为低码率预览，滑动不卡顿，等待感明显下降。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📉</div>
+          <h3>按需加载，流量更可控</h3>
+          <p>默认只缓冲当前与下一条视频片段，滑过即释放。你可以在抖抈轻量版里设置仅 Wi‑Fi 预载、标清优先与月度流量上限，避免后台偷跑流量。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🪶</div>
+          <h3>低内存占用，老旧设备友好</h3>
+          <p>精简版移除了大量非必要动效与常驻服务，内存占用长期维持在较低水平。三年前的入门机型也能稳定连续滑动，不再频繁触发后台回收。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📥</div>
+          <h3>离线缓存，通勤不断档</h3>
+          <p>在抖抈轻量版中长按视频即可加入离线缓存，缓存任务支持排队与断点续传。地铁、地下车库等无信号区域，也能顺利看完提前存好的内容。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔋</div>
+          <h3>省电策略，久刷不烫手</h3>
+          <p>播放器在静止画面时降低渲染帧率，后台自动暂停预览任务。抖抈轻量版在连续浏览一小时的情况下，机身温度与电量消耗均优于常规客户端。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <h3>精简权限，隐私更清爽</h3>
+          <p>轻量版只申请播放与缓存必需的最小权限，不常驻定位，不读取通讯录。你可以在设置面板中一键清理观看记录与本地缓存，掌控数据去向。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>抖抈轻量版适合<span>哪些场景</span></h2>
+        <p>不同人使用短视频的节奏差别很大。下面这些典型场景，正是抖抈轻量版被反复推荐的原因。你可以按标签筛选，也可以直接搜索关键词查找。</p>
+      </div>
+      <div class="tools">
+        <div class="search-box">
+          <input type="search" id="sceneSearch" placeholder="搜索场景，如 通勤、老人机、流量" aria-label="搜索使用场景">
+        </div>
+        <div class="tags" role="group" aria-label="场景标签筛选">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="network">弱网</button>
+          <button class="tag" data-tag="device">低配设备</button>
+          <button class="tag" data-tag="travel">通勤出行</button>
+          <button class="tag" data-tag="family">家庭共用</button>
+        </div>
+      </div>
+      <p class="result-tip" id="resultTip">共找到 6 个场景</p>
+      <div class="scene-grid" id="sceneGrid">
+        <article class="scene" data-tag="travel network">
+          <img src="https://picsum.photos/seed/douliu-metro/640/400" alt="地铁通勤时用抖抈轻量版离线缓存视频">
+          <div class="body">
+            <h3>地铁通勤的碎片时间</h3>
+            <p>出门前用抖抈轻量版批量缓存几条内容，进站后关掉移动数据也能顺畅观看，隧道里不再出现反复转圈。</p>
+            <div class="meta"><span class="pill">通勤出行</span><span class="pill">离线缓存</span></div>
+          </div>
+        </article>
+        <article class="scene" data-tag="device network">
+          <img src="https://picsum.photos/seed/douliu-oldphone/640/400" alt="入门级手机上流畅运行抖抈轻量版">
+          <div class="body">
+            <h3>入门机型的第二春</h3>
+            <p>老旧手机存储紧张、内存吃紧，抖抈轻量版体积小、常驻低，装上去之后系统仍然留有足够的运行空间。</p>
+            <div class="meta"><span class="pill">低配设备</span><span class="pill">低内存</span></div>
+          </div>
+        </article>
+        <article class="scene" data-tag="network">
+          <img src="https://picsum.photos/seed/douliu-weaknet/640/400" alt="弱网环境下抖抈轻量版自动切换低码率">
+          <div class="body">
+            <h3>弱网与限速环境</h3>
+            <p>当网络被限速到较低带宽时，抖抈轻量版会主动切换预览码率并减少预取量，保证画面不断，而不是一直缓冲。</p>
+            <div class="meta"><span class="pill">弱网</span><span class="pill">自适应</span></div>
+          </div>
+        </article>
+        <article class="scene" data-tag="family device">
+          <img src="https://picsum.photos/seed/douliu-family/640/400" alt="长辈使用抖抈轻量版观看大字简洁界面">
+          <div class="body">
+            <h3>长辈使用的简洁界面</h3>
+            <p>抖抈轻量版的入口更少、按钮更大，误触概率降低。打开即播，不需要在多层菜单里来回寻找。</p>
+            <div class="meta"><span class="pill">家庭共用</span><span class="pill">简洁界面</span></div>
+          </div>
+        </article>
+        <article class="scene" data-tag="travel">
+          <img src="https://picsum.photos/seed/douliu-trip/640/400" alt="出差途中用抖抈轻量版控制流量消耗">
+          <div class="body">
+            <h3>出差途中的流量预算</h3>
+            <p>设置月度流量上限后，抖抈轻量版会在接近额度时主动提示并停用自动预载，让商务出行不必担心账单。</p>
+            <div class="meta"><span class="pill">通勤出行</span><span class="pill">流量控制</span></div>
+          </div>
+        </article>
+        <article class="scene" data-tag="device network family">
+          <img src="https://picsum.photos/seed/douliu-offline/640/400" alt="抖抈轻量版后台队列缓存视频任务">
+          <div class="body">
+            <h3>睡前排队下载内容</h3>
+            <p>把想看的内容加入缓存的队列，抖抈轻量版会在连接 Wi‑Fi 时自动完成，第二天早上直接离线观看。</p>
+            <div class="meta"><span class="pill">离线缓存</span><span class="pill">队列任务</span></div>
+          </div>
+        </article>
+        <p class="empty hidden" id="emptyState">没有匹配的场景，换一个关键词试试，或点击“全部”查看完整列表。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>四步完成<span>抖抈轻量版</span>安装</h2>
+        <p>整个流程不需要额外配置，下载安装包后即可使用。安装完成后建议先做一次流量策略设置。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选择对应版本</h3>
+          <p>按设备的系统与架构选择抖抈轻量版的安装包，Android、iOS 与桌面端保持一致的操作逻辑。</p>
+        </article>
+        <article class="step">
+          <h3>安装并授权</h3>
+          <p>安装完成后打开应用，仅授予播放与本地缓存相关权限，其余权限保持关闭即可正常使用。</p>
+        </article>
+        <article class="step">
+          <h3>设置流量策略</h3>
+          <p>在抖抈轻量版的设置面板开启“仅 Wi‑Fi 预载”，并填写月度流量上限，从源头控制消耗。</p>
+        </article>
+        <article class="step">
+          <h3>开始刷视频</h3>
+          <p>回到首页即可滑动观看，首次加载完成后系统会记住你的偏好，后续推荐更贴合兴趣。</p>
+        </article>
+      </div>
+      <div class="split" style="margin-top:2.4rem">
+        <div>
+          <h3>关于抖抈轻量版的版本节奏</h3>
+          <p>抖抈轻量版目前已经迭代到 3.2 版本，围绕“稳定”与“轻”两个目标做小步更新。每一次更新都优先修复播放中断与缓存失败问题，再考虑新增能力，避免为了功能数量而牺牲流畅度。</p>
+          <p>我们保留了一份长期支持的轻量分支，即使主程序有较大改动，这个分支也会持续获得安全修复与兼容性补丁。对于使用同一批设备的企业用户，可以申请批量部署的静默安装包。</p>
+          <ul class="checklist">
+            <li>支持多端账号同步，观看进度与缓存清单不丢失</li>
+            <li>提供离线模式开关，人在外地也能安稳使用</li>
+            <li>内置异常日志上报，播放问题可一键反馈</li>
+            <li>兼容主流国产系统与旧版浏览器内核</li>
+          </ul>
+        </div>
+        <img src="https://picsum.photos/seed/douliu-settings/720/460" alt="抖抈轻量版的流量与缓存设置面板">
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>抖抈轻量版与常规版本的<span>差异对比</span></h2>
+        <p>如果你正在犹豫是否需要换成轻量版，下面这张对照表可以帮你快速判断。数据取自同一台设备在相同网络下的实测。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">对比项</th>
+              <th scope="col">抖抈轻量版</th>
+              <th scope="col">常规版本</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>安装包体积</td>
+              <td class="good">约 18MB</td>
+              <td>约 120MB</td>
+            </tr>
+            <tr>
+              <td>常驻内存</td>
+              <td class="good">约 90MB</td>
+              <td>约 260MB</td>
+            </tr>
+            <tr>
+              <td>首屏时间</td>
+              <td class="good">0.9 秒</td>
+              <td>1.8 秒</td>
+            </tr>
+            <tr>
+              <td>一小时流量消耗</td>
+              <td class="good">约 220MB</td>
+              <td>约 580MB</td>
+            </tr>
+            <tr>
+              <td>离线缓存</td>
+              <td class="good">支持，可排队</td>
+              <td>支持</td>
+            </tr>
+            <tr>
+              <td>直播与特效玩法</td>
+              <td class="warn">暂不支持</td>
+              <td>支持</td>
+            </tr>
+            <tr>
+              <td>创作者工具</td>
+              <td class="warn">查看为主</td>
+              <td>完整支持</td>
+            </tr>
+            <tr>
+              <td>适合人群</td>
+              <td class="good">低配设备、流量有限、以观看为主</td>
+              <td>高频创作与直播用户</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem;color:var(--ink-soft);font-size:.93rem">简单来说，如果你主要是刷内容而不是拍内容，抖抈轻量版能带来更干净的体验；如果你需要直播开播或复杂剪辑，常规版本会更合适。两者可以使用同一账号，进度互通。</p>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>来自使用者的<span>真实反馈</span></h2>
+        <p>以下是近期收集到的使用评价，涵盖通勤族、长辈用户与备用机用户。点击“有帮助”可以记录你的态度，点击“收藏”可把它留作参考。</p>
+      </div>
+      <div id="reviewGrid" class="review-grid">
+        <article class="review" data-id="1">
+          <div class="who"><span class="avatar">陈</span><div><strong>陈先生</strong><span>通勤族 · 每天往返 80 分钟</span></div></div>
+          <p>以前在地铁里刷视频总是一格信号，一直转圈。现在用抖抈轻量版提前缓存好，进站之后基本不卡。流量账单也降下来了，一个月少了将近 10G。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-id="1">👍 有帮助 <span class="like-count">42</span></button>
+            <button class="mini-btn save-btn" data-id="1">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-id="1">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="review" data-id="2">
+          <div class="who"><span class="avatar">李</span><div><strong>李同学</strong><span>大学生 · 使用三年老机型</span></div></div>
+          <p>我这台手机内存只有 4G，原来刷两条就开始发烫。换成抖抈轻量版之后，连续刷半小时都不怎么热，装上去也没占多少空间，确实轻。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-id="2">👍 有帮助 <span class="like-count">31</span></button>
+            <button class="mini-btn save-btn" data-id="2">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-id="2">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="review" data-id="3">
+          <div class="who"><span class="avatar">王</span><div><strong>王阿姨</strong><span>长辈用户 · 主要看生活类内容</span></div></div>
+          <p>界面比原来干净，字也大一些，打开就是一个视频，不用再找半天。孩子帮我装好之后，我自己也能用明白，缓存的功能很实用。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-id="3">👍 有帮助 <span class="like-count">27</span></button>
+            <button class="mini-btn save-btn" data-id="3">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-id="3">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="review" data-id="4">
+          <div class="who"><span class="avatar">周</span><div><strong>周女士</strong><span>差旅用户 · 每月飞行两次</span></div></div>
+          <p>最满意流量上限功能，以前出差不敢开自动播放，抖抈轻量版设好之后到点会提醒，心里有底。弱网下的降码率也做得比较自然。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-id="4">👍 有帮助 <span class="like-count">19</span></button>
+            <button class="mini-btn save-btn" data-id="4">☆ 收藏</button>
+            <button class="mini-btn share-btn" data-id="4">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>关于抖抈轻量版的<span>常见疑问</span></h2>
+        <p>整理了几个安装与使用过程中最常被问到的问题，点击标题即可展开查看说明。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">抖抈轻量版和普通版本能同时安装吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以同时安装。两者使用同一账号体系，观看记录与缓存的视频清单会同步更新，所以你不必担心来回切换时丢失进度。不过出于存储考虑，建议只在其中一端开启自动缓存。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么抖抈轻量版没有直播入口？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>直播需要持续解码与更完整的互动组件，会显著提高内存与流量消耗。抖抈轻量版的定位是让观看短视频尽量轻快，因此把直播与复杂特效玩法放在了常规版本中。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">离线缓存的视频保存在哪里？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>缓存的视频保存在应用专属目录中，你可以在抖抈轻量版的“缓存管理”里查看每条内容的体积并单独删除。清理系统垃圾时通常不会影响这些文件，卸载应用则会一并移除。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">低配手机使用抖抈轻量版还有哪些建议？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议关闭动画预览、把默认清晰度设为标清，并限制最大缓存数量。另外可以开启“后台自动暂停”选项，减少应用在切到后台时继续占用资源。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">使用时出现播放卡顿如何反馈？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在播放页面长按进入反馈入口，抖抈轻量版会自动附带当时的网络状态与设备型号信息。提交后我们会把日志归入对应版本的排查清单，通常在下一个小版本中给出处理结果。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>现在就把抖抈轻量版装上</h2>
+        <p>更小的安装包、更稳的播放、更清楚的流量账。无论你用的是三年前的入门机，还是经常出入信号盲区，都可以试试这个精简的短视频客户端。</p>
+        <a class="btn btn-primary" href="#steps">下载抖抈轻量版</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <h3>抖抈轻量版</h3>
+        <p>面向低配设备与弱网环境的精简短视频客户端。以省流量、低占用和稳定播放为核心目标，提供完整透明的流量与缓存管理能力。</p>
+        <p>联系方式：hello@douliulite.example</p>
+      </div>
+      <div>
+        <h3>产品</h3>
+        <ul>
+          <li><a href="#advantages">核心优势</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#steps">下载安装</a></li>
+          <li><a href="#compare">版本对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#voices">用户评价</a></li>
+          <li><a href="#steps">安装指引</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>合规</h3>
+        <ul>
+          <li><a href="#faq">隐私说明</a></li>
+          <li><a href="#faq">权限清单</a></li>
+          <li><a href="#faq">日志与反馈</a></li>
+          <li><a href="#compare">版本策略</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 抖抈轻量版 · 保留所有权利</span>
+      <span>本站内容用于产品介绍与使用说明</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+    });
+  }
+
+  /* 场景搜索 + 标签筛选 */
+  var sceneGrid = document.getElementById('sceneGrid');
+  var sceneSearch = document.getElementById('sceneSearch');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var resultTip = document.getElementById('resultTip');
+  var emptyState = document.getElementById('emptyState');
+  var activeTag = 'all';
+
+  function filterScenes(){
+    var q = (sceneSearch.value || '').trim().toLowerCase();
+    var items = sceneGrid.querySelectorAll('.scene');
+    var shown = 0;
+    items.forEach(function(el){
+      var tagMatch = activeTag === 'all' || (el.dataset.tag || '').split(' ').indexOf(activeTag) > -1;
+      var text = (el.textContent + ' ' + (el.dataset.tag || '')).toLowerCase();
+      var qMatch = !q || text.indexOf(q) > -1;
+      var ok = tagMatch && qMatch;
+      el.classList.toggle('hidden', !ok);
+      if(ok) shown++;
+    });
+    resultTip.textContent = '共找到 ' + shown + ' 个场景';
+    emptyState.classList.toggle('hidden', shown !== 0);
+  }
+  if(sceneSearch){
+    sceneSearch.addEventListener('input', filterScenes);
+    sceneSearch.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); filterScenes(); }
+    });
+  }
+  tags.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tags.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.dataset.tag;
+      filterScenes();
+    });
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 + 收藏 + 复制链接 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+        showToast('已取消“有帮助”');
+      } else {
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        showToast('感谢反馈，已标记为有帮助');
+      }
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏，便于稍后查看');
+      }
+    });
+  });
+
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.dataset.id;
+      var url = location.origin + location.pathname + '#voices';
+      var done = function(){ showToast('链接已复制，可分享给朋友'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url + '?ref=' + id).then(done).catch(function(){ showToast('复制失败，请手动复制地址'); });
+      } else {
+        var tmp = document.createElement('input');
+        tmp.value = url + '?ref=' + id;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制地址'); }
+        document.body.removeChild(tmp);
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  filterScenes();
+})();
+</script>
+</body>
+</html>

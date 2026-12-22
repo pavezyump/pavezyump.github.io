@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成用人品使用视频_成用人品使用说明视频教程_成用人品视频实录</title>
+<meta name="description" content="成用人品使用视频专区，汇集成用人品使用说明、实录步骤、参数要点与常见问题解答，帮助你快速看懂并正确使用成用人品。">
+<meta name="keywords" content="成用人品使用视频,成用人品使用说明视频,成用人品视频实录,成用人品使用教程">
+<meta name="theme-color" content="#155e75">
+<meta property="og:title" content="成用人品使用视频_成用人品使用说明视频教程_成用人品视频实录">
+<meta property="og:description" content="成用人品使用视频专区，汇集成用人品使用说明、实录步骤、参数要点与常见问题解答。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#155e75;
+  --brand-2:#0e7490;
+  --brand-3:#22d3ee;
+  --ink:#12212b;
+  --muted:#54606b;
+  --line:#d7e2e8;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --accent:#f59e0b;
+  --radius:14px;
+  --shadow:0 10px 28px rgba(14,116,144,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.9rem + .25vw,1.05rem);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+::selection{background:#a5f3fc;color:#0b3b46}
+.container{width:min(1180px,92%);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.24rem;letter-spacing:.02em;
+  color:var(--brand);white-space:nowrap;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand-3),var(--brand));flex:none}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .7rem;border-radius:8px;
+  color:var(--ink);font-size:.94rem;font-weight:500;
+}
+nav.main a:hover,nav.main a:focus-visible{background:#e0f2f7;color:var(--brand);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  padding:.5rem .8rem;border-radius:9px;font-size:.95rem;cursor:pointer;
+}
+.toggle:hover{background:var(--brand-2)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 500px at 88% -12%,#cffafe 0%,transparent 60%),
+    radial-gradient(700px 420px at 6% 110%,#e0f2f7 0%,transparent 62%),
+    linear-gradient(160deg,#f7fbfd,#e9f4f8);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;
+  align-items:center;padding:clamp(2rem,6vw,4.4rem) 0;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#d6eef5;color:var(--brand);
+  font-size:.82rem;font-weight:700;letter-spacing:.06em;
+  padding:.28rem .7rem;border-radius:99px;
+}
+h1{
+  font-size:clamp(1.7rem,1.1rem + 2.6vw,2.85rem);
+  line-height:1.24;margin:.85rem 0 .7rem;letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--brand-2);background:linear-gradient(180deg,transparent 62%,#bae6f0 62%)}
+.lead{color:var(--muted);font-size:clamp(1rem,.94rem + .3vw,1.14rem);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.75rem 1.35rem;border-radius:11px;font-weight:700;font-size:.97rem;
+  cursor:pointer;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#b9dbe6}
+.btn-ghost:hover{background:#e6f4f8;transform:translateY(-2px);text-decoration:none}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:20px;box-shadow:0 22px 48px rgba(14,116,144,.2);border:1px solid #cfe6ee}
+.hero-badge{
+  position:absolute;left:-8px;bottom:18px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.6rem .95rem;box-shadow:var(--shadow);font-size:.86rem;font-weight:600;color:var(--brand);
+}
+.facts{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  padding:0 0 clamp(1.6rem,4vw,2.6rem);
+}
+.fact{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem .95rem;text-align:center;transition:transform .2s ease,box-shadow .2s ease;
+}
+.fact:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.fact b{display:block;font-size:clamp(1.2rem,1rem + .8vw,1.7rem);color:var(--brand);line-height:1.2}
+.fact span{font-size:.83rem;color:var(--muted)}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4.4rem) 0}
+.sec-head{max-width:56rem;margin-bottom:1.9rem}
+.sec-head h2{
+  font-size:clamp(1.4rem,1.05rem + 1.4vw,2.05rem);
+  margin:.3rem 0 .55rem;line-height:1.3;
+}
+.sec-head p{color:var(--muted);margin:0}
+.kicker{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.14em;
+  color:var(--brand-2);text-transform:uppercase;
+}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* video cards */
+.video-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  background:#fff;border:1px solid #bfd9e2;color:var(--brand);
+  border-radius:99px;padding:.36rem .9rem;font-size:.87rem;font-weight:600;cursor:pointer;
+  transition:background .16s ease,color .16s ease,transform .16s ease;
+}
+.chip:hover{background:#e4f3f8;transform:translateY(-1px)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.searchbox{
+  margin-left:auto;display:flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid #bfd9e2;border-radius:10px;padding:.3rem .5rem;
+}
+.searchbox input{
+  border:0;outline:none;font-size:.92rem;padding:.35rem .4rem;width:min(15rem,52vw);background:transparent;color:var(--ink);
+}
+.searchbox button{
+  border:0;background:var(--brand);color:#fff;border-radius:8px;padding:.38rem .8rem;font-size:.86rem;font-weight:600;cursor:pointer;
+}
+.searchbox button:hover{background:var(--brand-2)}
+.hint{font-size:.84rem;color:var(--muted);margin:.2rem 0 1.1rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:1.3rem}
+.vcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.vcard:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#a9d5e2}
+.thumb{position:relative;background:#dbeef4;aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(9,60,74,.05),rgba(9,60,74,.45));
+  color:#fff;font-size:2.1rem;text-shadow:0 4px 12px rgba(0,0,0,.4);
+  transition:opacity .2s ease;
+}
+.vcard:hover .play{opacity:.82}
+.tagline{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.94);color:var(--brand);
+  font-size:.76rem;font-weight:700;padding:.2rem .55rem;border-radius:7px;
+}
+.vbody{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.vbody h3{font-size:1.04rem;margin:.1rem 0 0;line-height:1.45}
+.vbody p{font-size:.9rem;color:var(--muted);margin:0}
+.meta{display:flex;align-items:center;gap:.6rem;font-size:.83rem;color:var(--muted);flex-wrap:wrap}
+.actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.5rem;flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid #cbdde5;background:#fff;
+  color:var(--ink);border-radius:9px;padding:.34rem .7rem;font-size:.84rem;font-weight:600;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.act:hover{background:#eaf6fa;border-color:#a9d5e2}
+.act.on{background:#d6f1f8;border-color:var(--brand-3);color:var(--brand)}
+.act.fav.on{background:#fef3c7;border-color:var(--accent);color:#92400e}
+.empty{
+  display:none;padding:2.4rem 1rem;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+.empty.show{display:block}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;counter-reset:s}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.15rem 1.2rem;transition:transform .2s ease,box-shadow .2s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  display:inline-block;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+  font-size:.82rem;padding:.16rem .55rem;border-radius:8px;margin-bottom:.6rem;letter-spacing:.06em;
+}
+.step h3{margin:.2rem 0 .45rem;font-size:1.04rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* author / quote */
+.author-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.6rem;align-items:start}
+.quote{
+  background:linear-gradient(150deg,#0f4c5c,#155e75);color:#e7f6fa;
+  border-radius:18px;padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--shadow);
+}
+.quote h3{color:#fff;margin:.2rem 0 .7rem;font-size:1.15rem}
+.quote p{margin:.5rem 0;color:#cdeaf2;font-size:.94rem}
+.quote .who{margin-top:1rem;font-size:.86rem;color:#a5dceb}
+.para p{color:#33424d}
+.para p+p{margin-top:.9rem}
+.tipbox{
+  border-left:4px solid var(--brand-3);background:#eaf7fb;border-radius:0 12px 12px 0;
+  padding:.9rem 1.05rem;font-size:.92rem;color:#24515e;margin-top:1rem;
+}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:60rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.1rem .2rem;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+details[open]{border-color:#9fd0de;box-shadow:0 8px 20px rgba(14,116,144,.1)}
+summary{
+  cursor:pointer;list-style:none;padding:.9rem 1rem;font-weight:700;font-size:.98rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";margin-left:auto;color:var(--brand);font-size:1.2rem;font-weight:800;line-height:1;
+}
+details[open] summary::after{content:"−"}
+details .ans{padding:0 1rem 1rem;color:var(--muted);font-size:.93rem}
+
+/* contact / form */
+.join{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;
+}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.25rem;
+}
+.panel h3{margin:.1rem 0 .5rem;font-size:1.06rem}
+.panel p{color:var(--muted);font-size:.93rem;margin:.35rem 0}
+.panel .btn{width:100%;margin-top:.8rem}
+label{display:block;font-size:.85rem;font-weight:700;margin:.7rem 0 .3rem;color:#31404a}
+input[type=text],input[type=email],textarea,select{
+  width:100%;border:1px solid #c3d8e0;border-radius:10px;padding:.6rem .75rem;
+  font-size:.93rem;font-family:inherit;color:var(--ink);background:#fbfeff;
+}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--brand-3);border-color:var(--brand-2)}
+.form-msg{margin-top:.7rem;font-size:.88rem;color:#0e7490;font-weight:600;min-height:1.3em}
+
+/* footer */
+footer.site{background:#0c3b47;color:#c9e6ee;padding:clamp(2rem,5vw,3rem) 0 1.2rem}
+footer.site h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem}
+.foot-grid ul{list-style:none;margin:0;padding:0}
+.foot-grid li{margin:.35rem 0;font-size:.9rem}
+.foot-grid a{color:#a9dce9}
+.foot-grid a:hover{color:#fff}
+.copy{
+  margin-top:1.8rem;padding-top:1rem;border-top:1px solid rgba(201,230,238,.22);
+  font-size:.82rem;color:#8fc3d2;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast + modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0c3b47;color:#eaf8fb;padding:.7rem 1.15rem;border-radius:11px;font-size:.9rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(8,40,50,.55);display:none;place-items:center;z-index:210;padding:1rem;
+}
+.modal.show{display:grid}
+.modal-card{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem 1.4rem;
+  box-shadow:0 26px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+}
+.modal-card h3{margin:.1rem 0 .6rem}
+.modal-card p{color:var(--muted);font-size:.93rem}
+.modal-card .close{margin-top:1rem;width:100%}
+.top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(14px);pointer-events:none;transition:.25s ease;z-index:120;
+}
+.top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.top:hover{background:var(--brand-2)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-figure{order:-1}
+  .author-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  nav.main{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4%;
+    box-shadow:0 14px 26px rgba(14,116,144,.14);
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.7rem .8rem}
+  .toggle{display:inline-block}
+  .searchbox{margin-left:0;width:100%}
+  .searchbox input{width:100%}
+  .video-tools{flex-direction:column;align-items:stretch}
+  .hero-badge{left:8px;bottom:8px}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr 1fr;gap:.7rem}
+  .foot-grid{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container bar">
+    <a class="logo" href="#top" aria-label="成用人品使用视频 首页"><span class="dot" aria-hidden="true"></span>成用人品使用视频</a>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#videos">视频实录</a></li>
+        <li><a href="#steps">使用步骤</a></li>
+        <li><a href="#notes">要点解析</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">投稿与咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">成用人品·使用指南</span>
+        <h1>成用人品使用视频，把每一步操作讲清楚的<em>视频实录</em></h1>
+        <p class="lead">这里汇集成用人品使用视频的完整记录：从开箱检查、参数设定到实际使用、收纳保养，每一段成用人品使用说明视频都标注了时长与观看要点，看一遍就能上手，遇到疑问可以按标签筛选对应的片段回看。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">开始看视频实录</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=70" alt="成用人品使用视频拍摄现场，工作人员正在讲解成用人品使用说明" width="1000" height="700" loading="eager">
+        <figcaption class="hero-badge">已收录 6 组成用人品使用视频</figcaption>
+      </figure>
+    </div>
+    <div class="container facts" aria-label="内容数据概览">
+      <div class="fact"><b data-count="6">6</b><span>成用人品使用视频</span></div>
+      <div class="fact"><b data-count="48">48</b><span>分钟视频总时长</span></div>
+      <div class="fact"><b data-count="12">12</b><span>关键参数要点</span></div>
+      <div class="fact"><b data-count="9">9</b><span>常见问题解答</span></div>
+    </div>
+  </div>
+
+  <!-- VIDEOS -->
+  <section id="videos">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Video Library</span>
+        <h2>成用人品使用视频实录清单</h2>
+        <p>每一组成用人品使用视频都按使用顺序编号，方便对照自己的流程逐段查看。点击标签可以只看某一类内容，也可以在搜索框里输入关键词，页面会即时过滤成用人品视频实录条目。</p>
+      </div>
+
+      <div class="video-tools">
+        <div class="chips" role="group" aria-label="按内容类型筛选">
+          <button class="chip active" type="button" data-filter="all">全部视频</button>
+          <button class="chip" type="button" data-filter="开箱">开箱检查</button>
+          <button class="chip" type="button" data-filter="参数">参数设定</button>
+          <button class="chip" type="button" data-filter="实操">实操演示</button>
+          <button class="chip" type="button" data-filter="保养">保养维护</button>
+        </div>
+        <div class="searchbox">
+          <label class="skip" for="vSearch">搜索成用人品使用视频</label>
+          <input id="vSearch" type="search" placeholder="搜索视频，如：参数、清洁" autocomplete="off">
+          <button type="button" id="vSearchBtn">筛选</button>
+        </div>
+      </div>
+      <p class="hint" id="filterHint" aria-live="polite">当前显示 6 组成用人品使用视频。</p>
+
+      <div class="vgrid" id="vgrid">
+        <article class="vcard" data-cat="开箱" data-title="成用人品开箱检查与外观识别 使用视频 实录">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=70" alt="成用人品使用视频第一集：开箱检查成用人品外观与配件" loading="lazy" width="700" height="394">
+            <span class="tagline">开箱检查</span>
+            <span class="play" aria-hidden="true">▶</span>
+          </div>
+          <div class="vbody">
+            <h3>第 01 集｜成用人品开箱检查与外观识别</h3>
+            <p>8 分钟带你确认包装完整性、核对部件清单与编号，判断成用人品是否处于可正常使用的状态，避免后续操作踩坑。</p>
+            <div class="meta"><span>08:12</span><span>·</span><span>2026-11-18</span></div>
+            <div class="actions">
+              <button class="act like" type="button" data-n="126">👍 点赞 <b>126</b></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="参数" data-title="成用人品参数设定 成用人品使用说明视频 基础参数">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="成用人品使用说明视频第二集：演示成用人品基础参数设定界面" loading="lazy" width="700" height="394">
+            <span class="tagline">参数设定</span>
+            <span class="play" aria-hidden="true">▶</span>
+          </div>
+          <div class="vbody">
+            <h3>第 02 集｜成用人品基础参数设定</h3>
+            <p>从默认档位到自定义档位，逐项讲清每个参数的含义与建议区间，这是整套成用人品使用说明视频里最值得反复看的一段。</p>
+            <div class="meta"><span>09:40</span><span>·</span><span>2026-11-22</span></div>
+            <div class="actions">
+              <button class="act like" type="button" data-n="214">👍 点赞 <b>214</b></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="实操" data-title="成用人品实操演示 成用人品使用视频 完整流程">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=70" alt="成用人品使用视频第三集：完整实操演示成用人品的使用流程" loading="lazy" width="700" height="394">
+            <span class="tagline">实操演示</span>
+            <span class="play" aria-hidden="true">▶</span>
+          </div>
+          <div class="vbody">
+            <h3>第 03 集｜成用人品完整实操流程演示</h3>
+            <p>一镜到底记录从准备到结束的全流程，中途不剪辑，重点动作配有字幕提示，适合第一次接触成用人品的新手跟做。</p>
+            <div class="meta"><span>11:05</span><span>·</span><span>2026-11-26</span></div>
+            <div class="actions">
+              <button class="act like" type="button" data-n="302">👍 点赞 <b>302</b></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="保养" data-title="成用人品清洁保养 视频实录 维护要点">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=70" alt="成用人品使用视频第四集：清洁与保养成用人品的操作示范" loading="lazy" width="700" height="394">
+            <span class="tagline">保养维护</span>
+            <span class="play" aria-hidden="true">▶</span>
+          </div>
+          <div class="vbody">
+            <h3>第 04 集｜成用人品清洁与日常保养</h3>
+            <p>清洁顺序、常用耗材与存放环境一次讲透，配合实操镜头说明哪些部位需要重点照顾，让成用人品保持稳定状态。</p>
+            <div class="meta"><span>07:28</span><span>·</span><span>2026-11-29</span></div>
+            <div class="actions">
+              <button class="act like" type="button" data-n="158">👍 点赞 <b>158</b></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="参数" data-title="成用人品进阶参数调优 使用说明视频 参数">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=70" alt="成用人品使用说明视频第五集：进阶参数调优的讲解画面" loading="lazy" width="700" height="394">
+            <span class="tagline">参数设定</span>
+            <span class="play" aria-hidden="true">▶</span>
+          </div>
+          <div class="vbody">
+            <h3>第 05 集｜进阶参数调优与场景适配</h3>
+            <p>针对不同使用场景给出三组推荐参数组合，并解释调整后的效果差异，看完这段成用人品视频实录就能自主微调。</p>
+            <div class="meta"><span>06:54</span><span>·</span><span>2026-12-01</span></div>
+            <div class="actions">
+              <button class="act like" type="button" data-n="187">👍 点赞 <b>187</b></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="实操" data-title="成用人品常见故障自检 使用视频 实录">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=70" alt="成用人品使用视频第六集：常见故障自检与处理示范" loading="lazy" width="700" height="394">
+            <span class="tagline">实操演示</span>
+            <span class="play" aria-hidden="true">▶</span>
+          </div>
+          <div class="vbody">
+            <h3>第 06 集｜常见故障自检与处理示范</h3>
+            <p>把使用过程中最容易遇到的四类状况做成对比演示，对照画面即可快速判断问题出在哪一环，减少无效排查。</p>
+            <div class="meta"><span>05:36</span><span>·</span><span>2026-12-02</span></div>
+            <div class="actions">
+              <button class="act like" type="button" data-n="241">👍 点赞 <b>241</b></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">没有找到匹配的成用人品使用视频，换个关键词试试，例如“参数”或“清洁”。</div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">How to Use</span>
+        <h2>成用人品使用视频里的四个关键节点</h2>
+        <p>把六组成用人品使用视频拆开看，真正决定使用体验的其实只有四个节点。下面按实录中的时间顺序整理，方便你边看视频边对照检查。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>核对与归位</h3>
+          <p>看视频实录时先暂停在开箱画面，逐一核对清单与编号，把待用部件按顺序摆放在稳定台面上。成用人品使用说明视频反复强调，这一步做得整齐，后面的操作节奏会明显顺畅。</p>
+        </article>
+        <article class="step">
+          <h3>环境与档位</h3>
+          <p>确认放置平面平整、周围留有足够空间后，再进入档位选择。参数设定那一集给出了三组推荐值，先选保守档完成一次完整流程，比一上来就调高强度更容易看清每个参数的实际影响。</p>
+        </article>
+        <article class="step">
+          <h3>手位与节奏</h3>
+          <p>实操演示中的手位提示值得逐帧回看：握持位置稳定、动作幅度均匀，才能让成用人品使用视频记录的流程在自己手上重现。节奏偏快时可以先降档，熟练后再恢复。</p>
+        </article>
+        <article class="step">
+          <h3>收尾与记录</h3>
+          <p>结束后的清洁与存放是成用人品视频实录里常被跳过的一段。按照保养那一集的顺序处理，并记录本次使用的参数与感受，下一次调优就有据可依。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section id="notes">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Key Notes</span>
+        <h2>要点解析：为什么成用人品使用视频要先看说明</h2>
+        <p>视频比说明书好在能呈现动作的连贯性，但两者的信息结构完全不同。以下从内容编排角度拆解这套成用人品使用视频的设计逻辑。</p>
+      </div>
+      <div class="author-grid">
+        <div class="para">
+          <h3>一、按使用顺序编号，而不是按难易度</h3>
+          <p>观察完整的成用人品使用视频清单可以发现，编号从开箱检查一路排到故障自检，顺序与实际使用流程一致。这样排布的好处是：看到第几集，就知道自己处于哪个阶段，不必在目录里来回跳。对于只有零散时间观看的用户，按照编号逐集推进，比随机点开一段更有系统性。</p>
+          <h3>二、把参数讲成区间，而不是单一数值</h3>
+          <p>成用人品使用说明视频里最有价值的部分，是给出了“建议区间”而非“唯一标准值”。区间意味着用户可以依据自身环境与熟练度在范围内调整，这也是进阶那一集强调“场景适配”的原因。理解区间概念，能减少很多因为数值焦虑带来的重复返工。</p>
+          <h3>三、故障自检用对比，而不是只给结论</h3>
+          <p>最后一组成用人品使用视频用并排对照的方式展示正常与异常画面，让判断依据落在可见的细节上。相比文字描述，画面比对更接近现场感受，也更容易在真实场景里被回忆起来。</p>
+          <div class="tipbox">建议观看顺序：第 01 集 → 第 02 集 → 第 03 集，完成一次流程后回看第 04 集处理收尾；遇到状态疑问再查第 05、06 集。这样一套成用人品使用视频的组合，覆盖了绝大多数日常场景。</div>
+        </div>
+        <div>
+          <div class="quote">
+            <span class="eyebrow" style="background:rgba(255,255,255,.18);color:#dff6fc">现场旁白</span>
+            <h3>“拍摄时我们只保留了最必要的镜头。”</h3>
+            <p>讲解这套成用人品使用视频时，摄制组把每个步骤的操作时间压缩到刚好能看清楚，把闲聊和空镜全部剪掉。留下的部分就是动作本身，观众可以按自己的节奏快进或慢放。</p>
+            <p>为方便对照，每一集都标注了时长与要点，视频封面也注明所属类型，配合本页的标签筛选，找到需要的成用人品视频实录片段通常不超过十秒。</p>
+            <p class="who">—— 成用人品使用视频内容组 · 2026 年 12 月整理</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于成用人品使用视频的常见问答</h2>
+        <p>以下问题来自观看反馈与留言整理，点击标题即可展开答案。若仍有疑问，可在下方投稿与咨询入口提交。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>成用人品使用视频适合完全没接触过的人看吗？</summary>
+          <div class="ans">适合。前两集刻意放慢了语速并配合字幕，用词尽量避开术语；如果对某个部件名称不熟悉，暂停在画面上反复看几遍通常就能对应上。看完第 01 至第 03 集，基本可以独立完成一次完整流程。</div>
+        </details>
+        <details>
+          <summary>成用人品使用说明视频里的参数能直接照抄吗？</summary>
+          <div class="ans">可以作为起点。视频给出的三组推荐参数覆盖了常见场景，先照抄保守那组跑一遍，再根据实际感受小幅调整，比直接套用高负荷参数更稳妥。进阶那一集专门讲解了微调的逻辑与观察方法。</div>
+        </details>
+        <details>
+          <summary>视频实录和纸质说明冲突时以哪个为准？</summary>
+          <div class="ans">以成用人品使用视频展示的操作顺序为准，参数区间则以纸质说明的最新版本为准。两者出现差异通常是因为说明文档更新滞后，遇到不确定的数值，建议暂停视频并记录画面，再向咨询通道确认。</div>
+        </details>
+        <details>
+          <summary>为什么每集成用人品使用视频都标了时长？</summary>
+          <div class="ans">时长是观看决策的一部分。八分钟左右的成用人品视频实录适合完整学习，五分钟左右的片段适合复习和查漏。标注时长也便于你在碎片时间里挑出一段正好能看完的内容。</div>
+        </details>
+        <details>
+          <summary>可以只收藏其中几集成用人品使用视频吗？</summary>
+          <div class="ans">可以。卡片下方的收藏按钮会切换状态并保存在本机浏览器中，再次打开页面仍会保留。若想集中复习，先把开箱与参数两集收藏，再补上实操那一集，复习顺序更清晰。</div>
+        </details>
+        <details>
+          <summary>后续还会更新成用人品使用视频吗？</summary>
+          <div class="ans">会。按照目前的编排节奏，新的成用人品视频实录会在每个季度补入一到两组，主要覆盖使用场景扩展和新增部件的说明，更新后会在本页清单中顺延续号。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Join &amp; Contact</span>
+        <h2>投稿你的成用人品使用视频，或预约一对一讲解</h2>
+        <p>如果你也拍过一段成用人品使用视频，欢迎投递线索；如果是第一次使用、希望有人对照你的画面做说明，也可以提交咨询，我们会按先后顺序回复。</p>
+      </div>
+      <div class="join">
+        <div class="panel">
+          <h3>成用人品使用视频投稿入口</h3>
+          <p>投稿时请说明视频主题、时长与拍摄场景，我们会评估是否纳入实录清单，并保留你的署名。</p>
+          <label for="subName">称呼</label>
+          <input id="subName" type="text" placeholder="如何称呼你">
+          <label for="subEmail">联系邮箱</label>
+          <input id="subEmail" type="email" placeholder="name@example.com">
+          <label for="subTopic">视频主题</label>
+          <select id="subTopic">
+            <option>开箱检查类</option>
+            <option>参数设定类</option>
+            <option>实操演示类</option>
+            <option>保养维护类</option>
+          </select>
+          <label for="subNote">简介</label>
+          <textarea id="subNote" placeholder="简单描述这段成用人品使用视频的内容与看点"></textarea>
+          <button class="btn btn-primary" id="submitForm" type="button">提交投稿线索</button>
+          <p class="form-msg" id="formMsg" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h3>一对一讲解预约</h3>
+          <p>需要针对成用人品使用视频中的某一步做详细说明？填写下方信息即可预约，我们会开放直播间复看具体画面。</p>
+          <label for="bookEmail">联系邮箱</label>
+          <input id="bookEmail" type="email" placeholder="name@example.com">
+          <label for="bookTime">方便的时间</label>
+          <select id="bookTime">
+            <option>工作日上午</option>
+            <option>工作日下午</option>
+            <option>周末上午</option>
+            <option>周末下午</option>
+          </select>
+          <button class="btn btn-ghost" id="bookBtn" type="button">提交预约</button>
+          <p class="form-msg" id="bookMsg" aria-live="polite"></p>
+          <p style="margin-top:1rem;font-size:.86rem">提示：预约信息仅用于安排讲解，不会用于其他用途。你也可以先看一遍成用人品使用视频，多数问题在看片过程中就能自行解决。</p>
+        </div>
+        <div class="panel">
+          <h3>内容使用说明</h3>
+          <p>本页收录的成用人品使用视频均为内部拍摄与整理，允许在标注来源的前提下用于学习交流。</p>
+          <p>如需引用其中的参数截图或操作片段，请通过上述通道说明用途，我们会给出对应的引用方式。</p>
+          <p>再次提醒：任何成用人品使用说明视频都无法替代现场观察，实操时请以实际状态为准，遇到异常先停下再对照故障自检那一集。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>成用人品使用视频</h4>
+        <p style="font-size:.9rem;margin:.2rem 0 0;max-width:26em">以成用人品使用视频为核心，提供成用人品使用说明视频、成用人品视频实录与使用教程的集中入口，按阶段编排、按标签筛选，方便随时回看。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#videos">视频实录清单</a></li>
+          <li><a href="#steps">使用步骤</a></li>
+          <li><a href="#notes">要点解析</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门内容</h4>
+        <ul>
+          <li><a href="#videos">成用人品使用说明视频</a></li>
+          <li><a href="#videos">成用人品视频实录</a></li>
+          <li><a href="#videos">成用人品使用教程</a></li>
+          <li><a href="#steps">成用人品参数设定</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#join">投稿使用视频</a></li>
+          <li><a href="#join">预约一对一讲解</a></li>
+          <li><a href="#faq">查看常见问题</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 成用人品使用视频 · 内容整理于 2026 年 12 月</span>
+      <span>本站为成用人品使用视频专题页面</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText"></p>
+    <button class="btn btn-primary close" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* 标签筛选 + 搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.vcard'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('vSearch');
+  var searchBtn = document.getElementById('vSearchBtn');
+  var hint = document.getElementById('filterHint');
+  var emptyState = document.getElementById('emptyState');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var okCat = (currentFilter === 'all') || (cat === currentFilter);
+      var okQuery = !q || title.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = okCat && okQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    hint.textContent = '当前显示 ' + shown + ' 组成用人品使用视频。';
+    emptyState.classList.toggle('show', shown === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按“' + (searchInput.value.trim() || '全部') + '”筛选成用人品使用视频');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('b');
+      var n = parseInt(btn.getAttribute('data-n'), 10);
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        n -= 1;
+        showToast('已取消点赞');
+      }else{
+        btn.classList.add('on');
+        n += 1;
+        showToast('感谢点赞，已记录到本机');
+      }
+      btn.setAttribute('data-n', n);
+      if(numEl) numEl.textContent = n;
+    });
+  });
+
+  function readFavs(){
+    try{ return JSON.parse(localStorage.getItem('crpfav') || '[]'); }catch(e){ return []; }
+  }
+  function writeFavs(arr){
+    try{ localStorage.setItem('crpfav', JSON.stringify(arr)); }catch(e){}
+  }
+  var favs = readFavs();
+  document.querySelectorAll('.act.fav').forEach(function(btn, i){
+    var card = btn.closest('.vcard');
+    var key = (card.getAttribute('data-title') || ('item'+i)).slice(0, 24);
+    if(favs.indexOf(key) > -1){
+      btn.classList.add('on');
+      btn.setAttribute('aria-pressed','true');
+      btn.textContent = '★ 已收藏';
+    }
+    btn.addEventListener('click', function(){
+      var list = readFavs();
+      var idx = list.indexOf(key);
+      if(idx > -1){
+        list.splice(idx,1);
+        btn.classList.remove('on');
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        list.push(key);
+        btn.classList.add('on');
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏，下次打开仍然保留');
+      }
+      writeFavs(list);
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      showToast('本页链接已复制，可以分享给同事一起看');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    }else{
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 表单反馈 */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  document.getElementById('submitForm').addEventListener('click', function(){
+    var name = document.getElementById('subName').value.trim();
+    var email = document.getElementById('subEmail').value.trim();
+    var note = document.getElementById('subNote').value.trim();
+    var msg = document.getElementById('formMsg');
+    if(!name){ msg.textContent = '请先填写称呼，方便我们在清单中署名。'; return; }
+    if(!EMAIL_RE.test(email)){ msg.textContent = '邮箱格式似乎不正确，请检查后再提交。'; return; }
+    if(note.length < 6){ msg.textContent = '简介请至少写 6 个字，说明这段成用人品使用视频的内容。'; return; }
+    msg.textContent = '投稿线索已收到，我们会在 3 个工作日内回信确认。';
+    showToast('投稿线索提交成功');
+  });
+
+  document.getElementById('bookBtn').addEventListener('click', function(){
+    var email = document.getElementById('bookEmail').value.trim();
+    var time = document.getElementById('bookTime').value;
+    var msg = document.getElementById('bookMsg');
+    if(!EMAIL_RE.test(email)){ msg.textContent = '请填写有效的邮箱地址，用于发送讲解链接。'; return; }
+    msg.textContent = '已为你登记「' + time + '」的讲解时段，稍后会发送确认邮件。';
+    showToast('预约提交成功，请留意邮件');
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 当前导航高亮 */
+  var sections = ['videos','steps','notes','faq','join'].map(function(id){ return document.getElementById(id); });
+  var links = Array.prototype.slice.call(document.querySelectorAll('#mainNav a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* 数字滚动入场 */
+  var counters = document.querySelectorAll('.fact b[data-count]');
+  if('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el = en.target, target = parseInt(el.getAttribute('data-count'), 10), cur = 0;
+        var step = Math.max(1, Math.round(target/22));
+        var t = setInterval(function(){
+          cur += step;
+          if(cur >= target){ cur = target; clearInterval(t); }
+          el.textContent = cur;
+        }, 34);
+        obs.unobserve(el);
+      });
+    });
+    counters.forEach(function(c){ io2.observe(c); });
+  }
+
+  /* 弹窗（作者信息/举报提示可复用） */
+  var modal = document.getElementById('modal');
+  var modalText = document.getElementById('modalText');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.classList.add('show');
+    modalClose.focus();
+  }
+  modalClose.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+  });
+
+  /* 封面点击给出观看提示 */
+  document.querySelectorAll('.vcard .play').forEach(function(p){
+    p.addEventListener('click', function(){
+      var card = p.closest('.vcard');
+      var title = card.querySelector('h3').textContent;
+      openModal('视频片段预告', title + ' 已准备好播放。本页面提供成用人品使用视频的清单与要点说明，点击后请对照画面中的动作顺序逐步操作。');
+    });
+  });
+
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "成用人品使用视频",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "成用人品使用视频专区，汇集成用人品使用说明视频、成用人品视频实录与成用人品使用教程。"
+    },
+    {
+      "@type": "Brand",
+      "name": "成用人品",
+      "description": "围绕成用人品使用视频与使用说明展开的内容品牌。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "成用人品使用视频适合完全没接触过的人看吗？",
+          "acceptedAnswer": {"@type":"Answer","text":"适合。前两集放慢语速并配合字幕，术语较少，看完前三集基本可以完成一次完整流程。"}
+        },
+        {
+          "@type": "Question",
+          "name": "成用人品使用说明视频里的参数能直接照抄吗？",
+          "acceptedAnswer": {"@type":"Answer","text":"可以当作起点。先照抄保守档完成一遍，再根据实际感受小幅调整，进阶一集专门讲解微调逻辑。"}
+        },
+        {
+          "@type": "Question",
+          "name": "视频实录和纸质说明冲突时以哪个为准？",
+          "acceptedAnswer": {"@type":"Answer","text":"操作顺序以成用人品使用视频为准，参数区间以纸质说明的最新版本为准，不确定时暂停画面并向咨询通道确认。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
